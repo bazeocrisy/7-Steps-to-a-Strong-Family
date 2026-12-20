@@ -1,0 +1,89 @@
+/* Strong Family Press presentation over approved paper-fold/view engine. */
+:root{color-scheme:dark;--forest:#12291f;--deep:#0a1b15;--cream:#fdf8ed;--gold:#e3c478}
+body{background:radial-gradient(ellipse at 50% 38%,#355344 0,#192f25 60%,#0d2018 100%);color:#fff9e9;font-family:system-ui,sans-serif;display:grid;grid-template-areas:"tools views" "pages pages" "nav nav";grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;gap:0}
+body header{grid-area:tools;justify-content:flex-start;flex-wrap:wrap;gap:7px;padding:8px 12px;min-width:0}
+header .brand{display:flex;color:#fff4d6;font-family:Georgia,serif;font-size:19px;letter-spacing:0;gap:8px;white-space:nowrap;font-weight:600}
+header .brand svg{width:28px;height:28px}
+body #views{grid-area:views;justify-self:end;background:#1e382b;border:1px solid #8a9e86;margin:5px 12px 5px 0;align-self:center}
+#views button{color:#fff8e3;min-height:44px}
+#views button[aria-pressed=true]{background:var(--gold);color:#172a21}
+body #stage{grid-area:pages;min-width:0;min-height:0;display:flex;overflow:hidden}
+body #stage main{position:relative;grid-area:auto;flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+body footer{grid-area:nav;justify-content:center;gap:12px;padding:5px 10px 10px;min-width:0}
+header button,footer button,footer #next{min-height:44px;min-width:44px;box-shadow:none;border-radius:8px;font-weight:650}
+header .icon,#contents{width:auto}
+header button{border:1px solid #95a78f;color:#fff7e2;background:#2d4839}
+header #talk{background:#e5cc8e;color:#142a21;box-shadow:none;border-radius:10px;border-color:#e5cc8e;font-size:14px}
+header #talk:disabled{color:#ffefc6;background:#365241;border-color:#a3b695;opacity:1}
+header #pace{color:#f9eac2;background:#2d4839;box-shadow:none;min-width:44px;font-size:.9rem}
+#next{background:#e3c478;color:#1d2e24}
+#count{font-variant-numeric:tabular-nums;color:#faf2de}
+#progress{width:min(34vw,320px)}
+#progress input{accent-color:#e3c478}
+button:focus-visible,a:focus-visible,input:focus-visible,:is(#book,#foldLayer) .read:focus-visible{outline:3px solid #f5b34e;outline-offset:2px}
+#book{background:#fdf8ed;color:#1e3027;flex:none}
+:is(#book,#foldLayer) article{background:#fffdf6}
+article.blank-leaf{background:linear-gradient(95deg,#fff8e7,#f0e6d3)}
+.print{object-fit:contain}
+.read{color:#1c2d24;background:#fdf8ed;scrollbar-gutter:stable;overflow:auto;overscroll-behavior:contain;padding:25px 33px;line-height:1.55;min-height:0}
+.read h1,.read h2,.read h3,.read h4{font-family:Georgia,serif;line-height:1.25;color:#203e2e;margin:.45em 0 .55em}
+.read p,.read ul,.read ol,.read blockquote,.read figure{margin:.55em 0 1em}
+.read ul,.read ol{padding-inline-start:1.45em}
+.read li{margin-bottom:.35em}
+.read blockquote{padding-left:.75em;border-left:3px solid #7f6937;font-style:italic}
+.read a{color:#244f6c;text-decoration:underline}
+.read img{width:100%;max-height:none;object-fit:contain;border-radius:4px;display:block}
+.read .worksheet-prompt{font-family:system-ui;font-size:.9em;border-bottom:1px solid #b1a98d;padding:.35em 0;margin:.2em 0;color:#324338}
+.read .adult-flow{display:block;overflow:visible;min-height:0}
+.read .worksheet-prompt:empty{display:none}
+dialog{color:#23392b;background:#fdf9ee;max-height:90dvh}
+dialog button,dialog a{background:#e8e4d7;color:#20392b;border:1px solid #a79d80}
+dialog button[aria-pressed=true]{background:#254736;color:#fff9e7}
+dialog label{font-family:system-ui;font-weight:600;display:flex;align-items:center;gap:8px}
+dialog input[type=checkbox]{width:22px;height:22px}
+#list b{color:#586749}
+#settings #guideAgain{background:#e8d8a7;color:#21392c}
+#status:not(:empty){background:#183d2c;color:#fff5da;bottom:8px;max-width:95%;z-index:12}
+#larger{background:#253e31;color:#fff4d7;border:1px solid #9fae95;right:12px}
+#questionLinks:empty{display:none}
+#questionLinks{width:100%;justify-content:center;flex:none}
+#jacket::backdrop,#backCover::backdrop{background:radial-gradient(ellipse at 50% 45%,#466355,#162d23 64%,#0d1e16)}
+.binding{width:min(91vw, calc((100dvh - 98px - env(safe-area-inset-bottom)) * var(--page-ratio,.662162)));aspect-ratio:var(--page-ratio,.662162)}
+#reopen{aspect-ratio:var(--page-ratio,.662162);width:min(91vw,calc((100dvh - 130px - env(safe-area-inset-bottom)) * var(--page-ratio,.662162)))}
+#returnBook strong{font-family:Georgia,serif}
+#openLabel{font-size:16px;color:#fbefda}
+#backCover #again{background:#e3c478;color:#20392a}
+#backCover .endChoices button{border-color:#9fad93}
+@media(max-width:1100px){header .brand{display:none}}
+@media(max-width:759px){body{grid-template-areas:"tools" "views" "pages" "nav";grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}
+body #views{justify-self:center;margin:1px auto}
+body header{justify-content:center;padding:6px 4px;gap:5px}
+body footer{gap:6px;padding:4px 6px max(5px,env(safe-area-inset-bottom))}
+#progress{width:auto;flex:1}
+header #talk{min-width:0;flex:none;padding:0 8px}
+header #pace{min-width:44px;width:auto;padding:0 6px}
+header .icon,#contents{width:44px;min-width:44px;padding:0}
+footer #prev,footer #next{padding:0 9px;min-width:70px}
+footer #expand{display:flex;width:44px;min-width:44px}
+}
+@media(max-width:440px){body header{gap:4px}header #talk{min-width:44px;font-size:12px}header #pace:disabled{display:none}header #stop[hidden]{display:none}header #contents{width:44px}header button#mark,header button#options{width:44px}#views button{font-size:12px;padding:0 8px;gap:4px}#views #fit span{display:none}.read{padding:18px 16px}#count{font-size:12px}}
+@media(max-height:480px){body header{padding:1px 4px}body footer{padding:1px 6px}body #views{margin:1px 3px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+/* Controls remain available under increased text spacing and zoom. */
+body header,body footer,body #views{min-width:0;max-width:100%;flex-wrap:wrap}
+body #views{justify-self:center;align-self:center}
+body footer #progress{min-width:90px;flex:0 1 240px}
+body footer button,body #views button,body header button{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+body #views button{max-width:100%;flex:0 1 auto}
+body{overflow-x:hidden}
+#stage main{min-width:0;max-width:100%}
+header .brand{white-space:normal;min-width:0;max-width:100%}
+
+#backCover .endChoices #review,#backCover .endChoices #shelf{background:#f6f0de;color:#20392b;border-color:#9fad93}
+/* Dark focus rings remain distinguishable on light reading surfaces. */
+dialog :focus-visible,.read:focus-visible,.read :focus-visible{outline:3px solid #20392b;outline-offset:3px;box-shadow:0 0 0 1px #fff9eb}
+#jacket :focus-visible,#backCover :focus-visible{outline:3px solid #f5b34e;outline-offset:3px;box-shadow:0 0 0 1px #20392b}
+#backCover .endChoices :focus-visible{outline:3px solid #20392b;outline-offset:3px;box-shadow:0 0 0 1px #fff9eb}
+
+/* Edge tap hints are opt-in; never cover manuscript text during normal reading. */
+#pageGuide span:nth-child(2){display:none}

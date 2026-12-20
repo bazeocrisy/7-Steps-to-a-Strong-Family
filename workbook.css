@@ -1,0 +1,85 @@
+/* Adult workbook extension; scope all styles to avoid disrupting the approved reader. */
+#adult-workbook-toggle{gap:.35rem;flex:none;position:relative}
+#adult-workbook-toggle.has-current-worksheet{outline:2px solid #e4d1a3;outline-offset:-2px}
+#adult-workbook-toggle svg{width:22px;height:22px}
+#adult-workbook-toggle .sfp-workbook-toggle-label{font-size:.92rem}
+@media(max-width:950px){#adult-workbook-toggle{width:44px;min-width:44px;padding:0!important}.sfp-workbook-toggle-label{display:none}}
+@media(max-width:390px){#adult-workbook-toggle{width:39px;min-width:39px}}
+#sfp-workbook-dialog{
+  --wb-green:#113929;--wb-ink:#26302a;--wb-muted:#516357;--wb-line:#80632e;
+  background:#fffdf8;color:var(--wb-ink);box-sizing:border-box;
+  width:min(94vw,760px);max-width:94vw;max-height:90dvh;max-height:90vh;
+  padding:0;border:1px solid #80632e;border-radius:14px;
+  overflow:hidden;font:1rem/1.55 system-ui,sans-serif;box-shadow:0 20px 60px #08191280;
+}
+#sfp-workbook-dialog[open]{display:flex;flex-direction:column;max-height:88dvh}
+#sfp-workbook-dialog::backdrop{background:#0a201bc7}
+#sfp-workbook-dialog *{box-sizing:border-box}
+#sfp-workbook-dialog .sfp-workbook-top{
+  display:flex;gap:12px;align-items:center;justify-content:space-between;flex:none;
+  padding:1rem clamp(12px,4vw,24px);border-bottom:1px solid var(--wb-line);background:#f2ebd9;
+}
+#sfp-workbook-dialog h2{margin:0;color:var(--wb-green);font:700 clamp(1.25rem,3.8vw,1.7rem)/1.2 Georgia,serif}
+#sfp-workbook-dialog .sfp-workbook-kicker{margin:0 0 .15rem;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--wb-muted)}
+#sfp-workbook-dialog #sfp-workbook-close{width:auto;min-width:64px;min-height:44px;padding:.5rem .7rem;line-height:1.2;font-size:.95rem;background:var(--wb-green);color:#fffdf8}
+#sfp-workbook-dialog .sfp-workbook-body{overflow:auto;min-height:0;min-width:0;padding:1rem clamp(12px,4vw,24px);overscroll-behavior:contain}
+#sfp-workbook-dialog p{font:400 1rem/1.55 system-ui,sans-serif;margin:.4rem 0 .8rem;overflow-wrap:anywhere}
+#sfp-workbook-dialog .sfp-workbook-privacy{font-size:.9rem;color:var(--wb-muted)}
+#sfp-workbook-dialog .sfp-workbook-page-label{display:block;font-weight:700;margin:.8rem 0 .25rem;color:var(--wb-green)}
+#sfp-workbook-dialog #sfp-workbook-page{font:inherit;width:100%;max-width:100%;min-height:44px;background:white;color:var(--wb-ink);border:2px solid var(--wb-line);border-radius:6px;padding:.45rem}
+#sfp-workbook-dialog #sfp-workbook-context{color:var(--wb-muted);font-size:.9rem}
+#sfp-workbook-dialog section{margin:1rem 0 0;overflow-wrap:anywhere}
+#sfp-workbook-dialog h3{font:700 1.3rem/1.4 Georgia,serif;margin:.8rem 0;color:var(--wb-green)}
+#sfp-workbook-dialog h4{font:700 1.08rem/1.45 system-ui,sans-serif;margin:1.2rem 0 .55rem;color:var(--wb-green)}
+#sfp-workbook-dialog .response{margin:.7rem 0 1.1rem}
+#sfp-workbook-dialog .response label{display:block;color:var(--wb-ink);font-weight:650;margin-bottom:.3rem}
+#sfp-workbook-dialog textarea{display:block;resize:vertical;width:100%;max-width:100%;min-height:64px;padding:.65rem;border:2px solid var(--wb-line);border-radius:7px;font:inherit;color:var(--wb-ink);background:white}
+#sfp-workbook-dialog fieldset{min-width:0;border:1px solid #80632e;border-radius:7px;margin:.5rem 0 1.1rem;padding:.5rem .65rem}
+#sfp-workbook-dialog legend{font-weight:700;color:var(--wb-green)}
+#sfp-workbook-dialog .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#sfp-workbook-dialog .choice{
+  display:flex;align-items:flex-start;gap:.65rem;min-height:44px;padding:.55rem .25rem;
+  cursor:pointer;font-weight:500;line-height:1.45
+}
+#sfp-workbook-dialog input[type=checkbox],#sfp-workbook-dialog input[type=radio]{
+  width:22px;height:22px;flex:none;margin:.15rem 0 0;accent-color:var(--wb-green);
+}
+#sfp-workbook-dialog .sfp-workbook-tools{margin:1.5rem 0 .65rem;padding:.7rem;border:1px solid var(--wb-line);border-radius:8px}
+#sfp-workbook-dialog .sfp-workbook-tools>summary{font-weight:700;color:var(--wb-green);cursor:pointer;min-height:44px;display:list-item;padding:.65rem .2rem}
+#sfp-workbook-dialog .sfp-workbook-save-label{display:flex;align-items:flex-start;gap:.65rem;padding:.65rem 0;min-height:44px;font-weight:700}
+#sfp-workbook-dialog button{
+  min-height:44px;border:1px solid var(--wb-line);border-radius:7px;white-space:normal;
+  background:#f2ebd9;color:var(--wb-green);font:650 .92rem/1.3 system-ui,sans-serif;
+  padding:.6rem .9rem;box-shadow:none
+}
+#sfp-workbook-dialog button:hover{background:#e8dbba}
+#sfp-workbook-dialog button:active{transform:none}
+#sfp-workbook-dialog .sfp-workbook-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+#sfp-workbook-dialog #sfp-workbook-import{max-width:100%;width:100%;font:inherit;min-height:44px;border:1px solid var(--wb-line);border-radius:7px;padding:.5rem;background:white;color:var(--wb-ink)}
+#sfp-workbook-dialog .sfp-workbook-clear{margin:1rem 0 .4rem;color:#6b2828;border-color:#6b2828;background:#fffdf8}
+#sfp-workbook-dialog #sfp-workbook-status{
+  flex:none;min-height:1.2em;max-height:25dvh;overflow:auto;padding:.6rem clamp(12px,4vw,24px);
+  margin:0;background:#edf0e7;color:var(--wb-green);border-top:1px solid #80632e;font-size:.88rem
+}
+#sfp-workbook-dialog :focus-visible{outline:3px solid #80632e!important;outline-offset:3px!important}
+#adult-workbook-toggle:focus-visible{outline:3px solid #e4d1a3!important;outline-offset:3px!important}
+#sfp-workbook-dialog input[type=radio]:focus-visible,#sfp-workbook-dialog input[type=checkbox]:focus-visible{outline-offset:2px!important}
+#sfp-workbook-print-area{display:none}
+@media(max-width:390px){#sfp-workbook-dialog .sfp-workbook-top{padding:.7rem 10px}#sfp-workbook-dialog .sfp-workbook-body{padding:.7rem 10px}#sfp-workbook-dialog .sfp-workbook-actions{display:grid;grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#sfp-workbook-dialog,#sfp-workbook-dialog *{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+@media print{
+  body.sfp-printing{display:block!important;background:white!important;color:#000!important;height:auto!important;overflow:visible!important}
+  body.sfp-printing>:not(#sfp-workbook-print-area){display:none!important}
+  body.sfp-printing #sfp-workbook-print-area{display:block!important;font:11pt/1.5 Georgia,serif;color:#000;background:white}
+  #sfp-workbook-print-area section{display:block!important;position:static!important;break-before:page;break-inside:auto;max-height:none!important;overflow:visible!important}
+  #sfp-workbook-print-area section:first-of-type{break-before:auto}
+  #sfp-workbook-print-area h1{font:700 16pt/1.3 Georgia,serif}
+  #sfp-workbook-print-area h3{font:700 14pt/1.35 Georgia,serif}
+  #sfp-workbook-print-area h4{font:700 11pt/1.4 Georgia,serif;break-after:avoid}
+  #sfp-workbook-print-area .response{margin:.6em 0;break-inside:avoid}
+  #sfp-workbook-print-area .response label{display:block;font-weight:bold}
+  #sfp-workbook-print-area .choice{display:block;margin:.25em 0}
+  #sfp-workbook-print-area .sfp-print-answer{display:block;min-height:1.4em;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #999}
+  #sfp-workbook-print-area fieldset{break-inside:avoid;min-width:0}
+  #sfp-workbook-print-area legend{font-weight:bold}
+}
